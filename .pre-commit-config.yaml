@@ -1,0 +1,48 @@
+default_install_hook_types: [pre-commit, commit-msg]
+# The script, its bash and awk source and the jobfiles are kept byte for byte: build output must match src/.
+
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+    - id: check-added-large-files
+    - id: check-ast
+    - id: check-case-conflict
+    - id: check-merge-conflict
+    - id: check-json
+    - id: check-toml
+    - id: check-yaml
+    - id: end-of-file-fixer
+      exclude: &scripts ^(wekatester|build|fio-jobfiles/.*|src/(wekatester\.sh|sh/.*|awk/.*))$
+    - id: trailing-whitespace
+      exclude: *scripts
+    - id: mixed-line-ending
+      exclude: *scripts
+      args: [--fix=lf]
+
+- repo: https://github.com/psf/black
+  rev: 26.12.0
+  hooks:
+    - id: black
+
+- repo: https://github.com/PyCQA/isort
+  rev: 9.0.2
+  hooks:
+    - id: isort
+
+- repo: https://github.com/PyCQA/flake8
+  rev: 7.5.0
+  hooks:
+    - id: flake8
+
+- repo: https://github.com/pre-commit/mirrors-mypy
+  rev: v2.5.0
+  hooks:
+    - id: mypy
+
+- repo: https://github.com/compilerla/conventional-pre-commit
+  rev: v4.5.0
+  hooks:
+    - id: conventional-pre-commit
+      stages: [commit-msg]
+      args: [--strict, feat, fix, perf, refactor, docs, test, ci, build, chore, style, revert]

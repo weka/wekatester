@@ -3,6 +3,22 @@ Performance test weka clusters (or any filesystem, with `--any-fs`) with distrib
 
 wekatester is a single bash script; it reads fio's results with awk. There is nothing to install: it needs only a Linux machine to run it from with bash 4.4 or later, awk and an OpenSSH client, plus fio on the workers. Optional on the workers: a `kill` binary (procps on Debian and Ubuntu, util-linux on the RHEL family). The tool reads `/proc` itself and never calls `ps`, `pgrep` or `pkill`; a privileged stop of a root-owned fio server runs `kill` under the escalator, and only a sudoers rule that allows `kill` but not a shell needs the binary (without one the tool uses the shell's own `kill` under `sh -c`). The workers are Linux hosts reachable by ssh — or, with no server on the command line, the local host itself, in which case the OpenSSH client is not needed either.
 
+## Install
+
+`wekatester` ships in the [wekatools](https://github.com/weka/wekatools/releases/latest) binary as `wekatools tester`, and as a wheel on each [release](https://github.com/weka/wekatester/releases) (Python 3.15+):
+
+```bash
+pip install https://github.com/weka/wekatester/releases/download/v<version>/wekatester-<version>-py3-none-any.whl
+```
+
+The script alone is attached to each release too, and needs `fio-jobfiles/` beside it or in the current directory:
+
+```bash
+curl -LO https://github.com/weka/wekatester/releases/latest/download/wekatester
+```
+
+Either way the controller needs bash 4.4 or later, awk and an OpenSSH client.
+
 # Basics
 fio is a benchmark for IO, and is quite popular. However, running it in a distributed fashion across multiple servers can be a bit of a bear to manage, and the output can be quite difficult to read.
 
