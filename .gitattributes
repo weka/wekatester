@@ -3,3 +3,9 @@
 build          export-ignore
 src            export-ignore
 tests          export-ignore
+.flake8        export-ignore
+.github        export-ignore
+.pre-commit-config.yaml export-ignore
+pyproject.toml export-ignore
+setup.cfg      export-ignore
+wekatester_cli.py export-ignore
